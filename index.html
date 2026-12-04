@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I'm Really Very Sorry!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(180deg, #00b2ba 0%, #15ccd2 38%, #6ef4f7 76%, #45dfe4 100%);
+    }
+
+    .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-rounded {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Ambient cloud floating */
+    @keyframes cloudDriftSlow {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+
+    @keyframes cloudDriftReverse {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-16px); }
+    }
+
+    .cloud-drift-1 {
+      animation: cloudDriftSlow 9s ease-in-out infinite;
+    }
+
+    .cloud-drift-2 {
+      animation: cloudDriftReverse 11s ease-in-out infinite;
+    }
+
+    /* Earth & Scenery Entrance */
+    .earth-group {
+      transform: translateY(280px);
+      opacity: 0;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease-out;
+    }
+
+    .earth-group.visible {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+
+    .cloud-layer {
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 1s ease-out, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cloud-layer.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .grass-tuft {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .grass-tuft.visible {
+      transform: scaleY(1);
+    }
+
+    /* Ostrich Walking & Hiding Animations */
+    @keyframes legSwingFront {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    @keyframes legSwingBack {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes bodyWalkBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .ostrich-walking #leg-front {
+      transform-box: fill-box;
+      transform-origin: 25% 10%;
+      animation: legSwingFront 1.2s ease-in-out infinite;
+    }
+
+    .ostrich-walking #leg-back {
+      transform-box: fill-box;
+      transform-origin: 25% 10%;
+      animation: legSwingBack 1.2s ease-in-out infinite;
+    }
+
+    .ostrich-walking #ostrich-torso-group {
+      animation: bodyWalkBob 0.6s ease-in-out infinite;
+    }
+
+    /* Sign gentle wobble */
+    @keyframes signSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .ostrich-hiding #sign-arm-group {
+      transform-box: fill-box;
+      transform-origin: 50% 92%;
+      animation: signSway 2.4s ease-in-out infinite;
+    }
+
+    /* Shiver animation when "No" is tapped */
+    @keyframes birdShiver {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      12% { transform: translate(-11px, -3px) rotate(-3.5deg); }
+      24% { transform: translate(11px, 3px) rotate(3.5deg); }
+      36% { transform: translate(-10px, 3px) rotate(-3deg); }
+      48% { transform: translate(10px, -3px) rotate(3deg); }
+      60% { transform: translate(-8px, 2px) rotate(-2deg); }
+      72% { transform: translate(8px, -2px) rotate(2deg); }
+      84% { transform: translate(-5px, 1px) rotate(-1deg); }
+    }
+
+    .bird-shivering {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: birdShiver 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Happy bounce when "Yes" is tapped */
+    @keyframes birdHappyBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(-18px) scale(0.96, 1.05); }
+      55% { transform: translateY(0) scale(1.04, 0.96); }
+      75% { transform: translateY(-7px) scale(0.99, 1.02); }
+    }
+
+    .bird-happy {
+      animation: birdHappyBounce 0.85s ease-in-out infinite;
+    }
+
+    /* Yellow accent rays pulse */
+    @keyframes rayPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.13); opacity: 1; }
+    }
+
+    .sparkle-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rayPulse 1.7s ease-in-out infinite;
+    }
+
+    /* Sequential Intro Text Lines */
+    .seq-line {
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seq-line.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .seq-line.fade-out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+    }
+
+    /* Main Apology Card Transition */
+    .msg-card {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .msg-hidden {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .msg-visible {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Cream pill banner */
+    .forgive-pill {
+      background: #fff3e0;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(10, 56, 62, 0.16);
+    }
+
+    /* Yes button */
+    .btn-yes {
+      background: linear-gradient(180deg, #066366 0%, #034a4d 100%);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 7px 18px rgba(4, 58, 62, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      --yes-scale: 1;
+      transform: scale(var(--yes-scale));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-yes:hover {
+      transform: scale(calc(var(--yes-scale) * 1.05));
+      box-shadow: 0 10px 22px rgba(4, 58, 62, 0.34), inset 0 2px 4px rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-yes:active {
+      transform: scale(calc(var(--yes-scale) * 0.96));
+    }
+
+    /* No button - always visible and smoothly displaces within safe bounds */
+    .btn-no {
+      background: #e1fafb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(10, 62, 68, 0.18), inset 0 0 0 2px #08595c;
+      color: #0e2429;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.45, 1), background-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-no:hover {
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body class="relative w-full h-[100dvh] overflow-hidden flex items-center justify-center">
+
+  <!-- Full-Screen Particle Canvas (Feathers, Dust, Confetti) -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+  <!-- Top Controls (Replay & Sound Toggle) -->
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 flex items-center gap-2">
+    <button id="btn-replay" type="button" title="Replay Animation"
+      class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#0e2429] shadow-md flex items-center justify-center transition transform active:scale-90 cursor-pointer border-2 border-white">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+    <button id="btn-mute" type="button" title="Toggle Sound"
+      class="w-10 h-10 rounded-full bg-white/85 hover:bg-white text-[#0e2429] shadow-md flex items-center justify-center transition transform active:scale-90 cursor-pointer border-2 border-white">
+      <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-sound-off" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- UNIFIED FULL-BLEED SVG SCENE (Sky, Clouds, Earth Hill & Grounded Ostrich) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <svg id="scenery-svg" class="w-full h-full" viewBox="-450 0 1330 860" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="earthHillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#69f3f6" />
+          <stop offset="48%" stop-color="#48e6eb" />
+          <stop offset="100%" stop-color="#35d6dc" />
+        </linearGradient>
+
+        <linearGradient id="backHillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#43dbe0" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#22bfc7" stop-opacity="0.2" />
+        </linearGradient>
+
+        <linearGradient id="earthRimLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b8feff" stop-opacity="0.05" />
+          <stop offset="30%" stop-color="#d4ffff" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="70%" stop-color="#d4ffff" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#b8feff" stop-opacity="0.05" />
+        </linearGradient>
+
+        <linearGradient id="cloudSoftGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#d8fcfe" stop-opacity="0.82" />
+        </linearGradient>
+
+        <linearGradient id="topCloudGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8cf4f7" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#26cbd2" stop-opacity="0.0" />
+        </linearGradient>
+
+        <linearGradient id="bottomRidgeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#53e6eb" />
+          <stop offset="100%" stop-color="#28cbd2" />
+        </linearGradient>
+
+        <clipPath id="earthHillClip">
+          <path d="M -520 510 Q 215 268 950 510 L 950 960 L -520 960 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- Top Right Translucent Cloud -->
+      <g id="cloud-top-right" class="cloud-layer cloud-drift-1">
+        <path d="M 260 154 C 254 134 272 117 291 121 C 304 93 348 85 368 112 C 389 124 385 154 365 154 Z" fill="url(#topCloudGrad)" />
+      </g>
+
+      <!-- Extra Wide Sky Clouds for Tablet & Desktop -->
+      <g id="cloud-wide-left" class="cloud-layer cloud-drift-2">
+        <path d="M -390 195 C -398 168 -368 145 -340 155 C -322 122 -268 122 -248 158 C -222 152 -198 175 -208 198 Z" fill="url(#topCloudGrad)" />
+      </g>
+      <g id="cloud-wide-right" class="cloud-layer cloud-drift-1">
+        <path d="M 610 215 C 602 188 632 165 660 175 C 678 142 732 142 752 178 C 778 172 802 195 792 218 Z" fill="url(#topCloudGrad)" />
+      </g>
+
+      <!-- Mid-Left Fluffy Clouds Behind Hill -->
+      <g id="cloud-mid-left" class="cloud-layer cloud-drift-2">
+        <path d="M -450 265 C -360 225 -220 230 -120 265 C -65 215 35 200 68 265 C 102 272 118 308 98 338 C 122 365 104 405 70 408 L -450 408 Z" fill="#9cf7fa" opacity="0.55" />
+        <path d="M -450 320 C -330 295 -170 305 -52 340 C -5 305 55 325 60 375 C 88 392 84 432 54 445 L -450 445 Z" fill="url(#cloudSoftGrad)" />
+      </g>
+
+      <!-- Mid-Right Fluffy Cloud Behind Hill -->
+      <g id="cloud-mid-right" class="cloud-layer cloud-drift-1">
+        <path d="M 880 330 C 740 295 570 315 445 362 C 412 345 372 365 378 402 C 350 418 355 458 388 468 L 880 468 Z" fill="url(#cloudSoftGrad)" />
+      </g>
+
+      <!-- Distant Background Rolling Hill -->
+      <g id="back-earth-group" class="earth-group">
+        <path d="M -520 495 Q -110 350 215 415 Q 540 350 950 495 L 950 940 L -520 940 Z" fill="url(#backHillGrad)" />
+      </g>
+
+      <!-- MAIN CURVED EARTH HILL + GROUNDED OSTRICH -->
+      <g id="main-earth-group" class="earth-group">
+        <!-- Main Curved Earth Mound -->
+        <path d="M -520 510 Q 215 268 950 510 L 950 960 L -520 960 Z" fill="url(#earthHillGrad)" />
+
+        <!-- Topographic / Continent Contours & Shading Inside Earth -->
+        <g clip-path="url(#earthHillClip)">
+          <path d="M -320 460 Q -120 420 65 445 Q 245 470 430 430 Q 620 395 820 465 L 820 960 L -320 960 Z" fill="#3be0e6" opacity="0.38" />
+          <path d="M -160 515 Q 40 475 215 505 Q 395 535 585 485 L 585 960 L -160 960 Z" fill="#2cd2d9" opacity="0.28" />
+          <ellipse cx="-145" cy="442" rx="68" ry="18" fill="#8cf9fc" opacity="0.32" transform="rotate(-10 -145 442)" />
+          <ellipse cx="575" cy="442" rx="72" ry="18" fill="#8cf9fc" opacity="0.32" transform="rotate(10 575 442)" />
+          <ellipse cx="215" cy="396" rx="115" ry="14" fill="#18a8b0" opacity="0.32" />
+          <ellipse cx="215" cy="396" rx="76" ry="9" fill="#0d8890" opacity="0.35" />
+          <path d="M -520 510 Q 215 268 950 510" fill="none" stroke="url(#earthRimLight)" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- Small Stones & Pebbles on Earth Slope -->
+        <g opacity="0.65">
+          <ellipse cx="102" cy="408" rx="7" ry="3.5" fill="#1eb8c0" />
+          <ellipse cx="114" cy="412" rx="4" ry="2.2" fill="#89f8fb" />
+          <ellipse cx="326" cy="407" rx="7.5" ry="3.5" fill="#1eb8c0" />
+          <ellipse cx="313" cy="411" rx="4.2" ry="2.2" fill="#89f8fb" />
+          <ellipse cx="-55" cy="446" rx="8" ry="3.8" fill="#1eb8c0" />
+          <ellipse cx="485" cy="446" rx="8" ry="3.8" fill="#1eb8c0" />
+        </g>
+
+        <!-- Left Grass Tuft & Tiny Wildflowers -->
+        <g id="hill-grass-left" class="grass-tuft">
+          <path d="M 122 396 C 115 384 111 376 115 374 C 120 372 125 384 128 394 Z" fill="#14b8be" />
+          <path d="M 129 395 C 127 377 131 364 136 364 C 141 364 140 379 136 394 Z" fill="#0ea7ad" />
+          <path d="M 137 395 C 141 382 146 375 150 377 C 153 379 147 389 142 396 Z" fill="#1ac4ca" />
+          <circle cx="106" cy="395" r="3" fill="#fff3e0" />
+          <circle cx="106" cy="395" r="1.2" fill="#ffd426" />
+        </g>
+
+        <!-- Right Grass Tuft & Tiny Wildflowers -->
+        <g id="hill-grass-right" class="grass-tuft">
+          <path d="M 294 395 C 290 381 293 368 298 368 C 303 368 303 382 301 395 Z" fill="#12aeb4" />
+          <path d="M 303 395 C 305 377 310 364 316 365 C 321 366 317 381 311 395 Z" fill="#0ea7ad" />
+          <path d="M 313 396 C 318 384 325 377 329 380 C 332 383 324 391 318 397 Z" fill="#19c2c8" />
+          <circle cx="336" cy="396" r="3" fill="#fff3e0" />
+          <circle cx="336" cy="396" r="1.2" fill="#ffd426" />
+        </g>
+
+        <!-- Outer Slope Grass Clusters for Wide Screens -->
+        <g id="hill-grass-far-left" class="grass-tuft">
+          <path d="M -25 432 C -32 418 -29 406 -24 406 C -19 406 -19 419 -20 432 Z" fill="#12aeb4" />
+          <path d="M -17 433 C -13 416 -7 405 -2 407 C 2 409 -4 422 -11 434 Z" fill="#19c2c8" />
+        </g>
+        <g id="hill-grass-far-right" class="grass-tuft">
+          <path d="M 442 433 C 438 418 441 406 446 406 C 451 406 450 419 448 433 Z" fill="#12aeb4" />
+          <path d="M 451 434 C 455 418 461 408 466 410 C 470 412 463 424 456 435 Z" fill="#19c2c8" />
+        </g>
+
+        <!-- OSTRICH CHARACTER ANCHORED DIRECTLY ON THE HILL CREST -->
+        <g id="ostrich-anchor" transform="translate(0, 62)">
+          <g id="ostrich-whole" style="opacity: 0;">
+            <!-- Ground Hole Rim (Behind Neck) -->
+            <path d="M 143 335 Q 163 324 184 335" fill="none" stroke="#0c262b" stroke-width="3.6" stroke-linecap="round" />
+
+            <!-- Back Pink Leg -->
+            <g id="leg-back">
+              <path d="M 225 256 L 246 286 L 228 326" fill="none" stroke="#0c262b" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 225 256 L 246 286 L 228 326" fill="none" stroke="#ffbec8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 232 325 C 216 320 194 322 192 328 C 190 333 206 334 222 332 C 232 335 242 334 242 329 C 242 325 236 325 232 325 Z"
+                    fill="#ffbec8" stroke="#0c262b" stroke-width="3.2" stroke-linejoin="round" />
+            </g>
+
+            <!-- Front Pink Leg -->
+            <g id="leg-front">
+              <path d="M 258 252 L 281 284 L 263 331" fill="none" stroke="#0c262b" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 258 252 L 281 284 L 263 331" fill="none" stroke="#ffbec8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 267 330 C 250 325 227 328 225 334 C 223 339 240 340 256 338 C 268 340 284 340 285 335 C 286 330 274 330 267 330 Z"
+                    fill="#ffbec8" stroke="#0c262b" stroke-width="3.2" stroke-linejoin="round" />
+            </g>
+
+            <!-- Walking Neck & Head (Hidden once head dives into ground) -->
+            <g id="neck-walking-group">
+              <path d="M 186 218 Q 162 182 166 135" fill="none" stroke="#0c262b" stroke-width="16" stroke-linecap="round" />
+              <path d="M 186 218 Q 162 182 166 135" fill="none" stroke="#ffbec8" stroke-width="10" stroke-linecap="round" />
+              <ellipse cx="164" cy="126" rx="15" ry="12" fill="#ffbec8" stroke="#0c262b" stroke-width="3.2" />
+              <path d="M 152 126 L 134 131 L 152 135 Z" fill="#ffb833" stroke="#0c262b" stroke-width="2.8" stroke-linejoin="round" />
+              <circle cx="159" cy="123" r="3" fill="#0c262b" />
+            </g>
+
+            <!-- Hiding Neck Buried in the Ground -->
+            <g id="neck-hiding-group" style="opacity: 0;">
+              <path d="M 181 226 Q 163 272 162 333" fill="none" stroke="#0c262b" stroke-width="17" stroke-linecap="round" />
+              <path d="M 181 226 Q 163 272 162 333" fill="none" stroke="#ffbec8" stroke-width="11" stroke-linecap="round" />
+              <path d="M 149 334 Q 162 328 176 334" fill="none" stroke="#0c262b" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Happy Head Popped Out of Ground (Shown when Yes is clicked) -->
+            <g id="neck-happy-group" style="opacity: 0;">
+              <path d="M 181 224 Q 152 186 154 134" fill="none" stroke="#0c262b" stroke-width="16.5" stroke-linecap="round" />
+              <path d="M 181 224 Q 152 186 154 134" fill="none" stroke="#ffbec8" stroke-width="10.5" stroke-linecap="round" />
+              <ellipse cx="153" cy="123" rx="16" ry="13" fill="#ffbec8" stroke="#0c262b" stroke-width="3.2" />
+              <path d="M 140 122 L 120 126 L 140 132 Z" fill="#ffb833" stroke="#0c262b" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M 145 119 Q 149 113 153 119" fill="none" stroke="#0c262b" stroke-width="3" stroke-linecap="round" />
+              <circle cx="157" cy="126" r="3.5" fill="#ff8fa3" opacity="0.85" />
+              <path d="M 149 109 Q 154 98 160 108" fill="none" stroke="#0c262b" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- White Fluffy Tail Feathers -->
+            <g id="tail-feathers">
+              <path d="M 277 167 C 296 152 324 156 324 168 C 324 176 312 178 308 178 C 320 183 326 196 318 205 C 312 211 304 207 302 205 C 308 214 307 226 297 227 C 288 228 284 216 284 205 Z"
+                    fill="#ffffff" stroke="#0c262b" stroke-width="3.4" stroke-linejoin="round" />
+              <path d="M 294 177 Q 305 180 310 186" fill="none" stroke="#0c262b" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 290 190 Q 299 197 302 206" fill="none" stroke="#0c262b" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Ostrich Torso, Wing, Neck Ruff & Sign Arm -->
+            <g id="ostrich-torso-group">
+              <ellipse cx="235" cy="210" rx="58" ry="50" transform="rotate(-14 235 210)"
+                       fill="#0e1a1e" stroke="#0c262b" stroke-width="3.6" />
+              <path d="M 216 254 C 221 264 238 264 244 256 C 251 263 267 261 271 251"
+                    fill="#0e1a1e" stroke="#0c262b" stroke-width="3.4" stroke-linecap="round" />
+
+              <!-- White Fluffy Wing -->
+              <path d="M 228 212 C 232 195 246 192 246 203 C 246 207 243 210 243 210 C 253 198 268 199 266 211 C 264 217 256 221 256 221 C 268 217 278 221 274 231 C 269 240 245 243 224 239 C 208 236 205 224 214 216 C 219 211 225 212 228 212 Z"
+                    fill="#ffffff" stroke="#0c262b" stroke-width="3.2" stroke-linejoin="round" />
+
+              <!-- White Neck Ruff -->
+              <path d="M 173 225 C 166 219 170 207 179 209 C 179 201 190 200 193 208 C 200 205 207 214 200 221 C 205 228 197 237 189 232 C 184 237 174 233 173 225 Z"
+                    fill="#ffffff" stroke="#0c262b" stroke-width="3.2" stroke-linejoin="round" />
+
+              <!-- Sign & Left Wing-Arm Group -->
+              <g id="sign-arm-group">
+                <!-- Left Yellow Rays Near Sign -->
+                <g class="sparkle-pulse">
+                  <polygon points="88,65 104,84 98,89 81,71" fill="#ffd426" stroke="#ffd426" stroke-width="1.5" stroke-linejoin="round" />
+                  <polygon points="73,88 96,95 94,102 71,96" fill="#ffd426" stroke="#ffd426" stroke-width="1.5" stroke-linejoin="round" />
+                </g>
+
+                <!-- Wooden Stick -->
+                <rect x="148" y="34" width="9" height="176" rx="4.5" fill="#e68a3e" stroke="#0c262b" stroke-width="3.2" />
+
+                <!-- Solid Opaque Round Yellow Sign -->
+                <circle cx="152.5" cy="84" r="39" fill="#ffd426" stroke="#0c262b" stroke-width="3.6" />
+                <circle cx="152.5" cy="84" r="34" fill="none" stroke="#fff099" stroke-width="2" opacity="0.85" />
+
+                <!-- Sad Face on Sign -->
+                <g id="sign-face-sad">
+                  <line x1="127" y1="77" x2="137" y2="73" stroke="#0c262b" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="178" y1="77" x2="168" y2="73" stroke="#0c262b" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="133" cy="86" r="4.6" fill="#0c262b" />
+                  <circle cx="172" cy="86" r="4.6" fill="#0c262b" />
+                  <path d="M 140 104 Q 152.5 91 165 104" fill="none" stroke="#0c262b" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Happy Face on Sign (Shown when Yes is clicked) -->
+                <g id="sign-face-happy" style="opacity: 0;">
+                  <path d="M 127 83 Q 133 75 139 83" fill="none" stroke="#0c262b" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M 166 83 Q 172 75 178 83" fill="none" stroke="#0c262b" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="126" cy="91" r="4" fill="#ff758f" opacity="0.85" />
+                  <circle cx="179" cy="91" r="4" fill="#ff758f" opacity="0.85" />
+                  <path d="M 139 93 Q 152.5 111 166 93 Z" fill="#ff5c77" stroke="#0c262b" stroke-width="3" stroke-linejoin="round" />
+                </g>
+
+                <!-- White Wing-Hand Grasping Stick -->
+                <path d="M 183 196 C 179 180 173 162 172 150 C 171 138 153 137 143 145 C 134 152 142 162 152 160 C 158 159 162 164 160 173 C 156 186 156 206 173 212 C 181 215 186 206 183 196 Z"
+                      fill="#ffffff" stroke="#0c262b" stroke-width="3.2" stroke-linejoin="round" />
+                <rect x="129" y="148" width="16" height="12" rx="6" transform="rotate(-16 137 154)" fill="#ffffff" stroke="#0c262b" stroke-width="3.1" />
+                <rect x="133" y="159" width="23" height="12" rx="6" transform="rotate(-12 144 165)" fill="#ffffff" stroke="#0c262b" stroke-width="3.1" />
+                <rect x="133" y="170" width="15" height="12" rx="6" transform="rotate(-10 140 176)" fill="#ffffff" stroke="#0c262b" stroke-width="3.1" />
+                <rect x="133" y="181" width="14" height="12" rx="6" transform="rotate(-6 140 187)" fill="#ffffff" stroke="#0c262b" stroke-width="3.1" />
+              </g>
+
+              <!-- Nervous Sweat Drops (Appear after 2+ "No" taps) -->
+              <g id="sweat-drops" style="opacity: 0;">
+                <path d="M 205 162 C 205 162 199 171 199 175 C 199 178.5 201.8 181 205 181 C 208.2 181 211 178.5 211 175 C 211 171 205 162 205 162 Z"
+                      fill="#a8f9ff" stroke="#0c262b" stroke-width="2.2" />
+                <path d="M 222 150 C 222 150 218 157 218 160 C 218 162.5 219.8 164 222 164 C 224.2 164 226 162.5 226 160 C 226 157 222 150 222 150 Z"
+                      fill="#a8f9ff" stroke="#0c262b" stroke-width="2.2" />
+              </g>
+            </g>
+
+            <!-- Right Yellow Accent Rays Beside Ostrich -->
+            <g class="sparkle-pulse" style="animation-delay: 0.45s;">
+              <polygon points="354,234 366,238 353,268 345,264" fill="#ffd426" stroke="#ffd426" stroke-width="1.5" stroke-linejoin="round" />
+              <polygon points="382,256 388,268 357,280 354,271" fill="#ffd426" stroke="#ffd426" stroke-width="1.5" stroke-linejoin="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- FOREGROUND BOTTOM CLOUDS, FERN BUSHES & GREEN RIDGE -->
+      <g id="foreground-group" class="earth-group">
+        <path d="M -520 715 C -360 675 -160 680 45 730 C 95 725 148 745 170 778 C 192 775 214 785 222 802 C 235 785 262 778 282 790 C 312 745 375 732 425 752 C 580 685 780 685 950 725 L 950 865 L -520 865 Z"
+              fill="url(#cloudSoftGrad)" />
+
+        <g fill="#12c2c8">
+          <rect x="211" y="746" width="9" height="32" rx="4.5" />
+          <rect x="195" y="758" width="8" height="22" rx="4" transform="rotate(-28 199 769)" />
+          <rect x="228" y="758" width="8" height="22" rx="4" transform="rotate(28 232 769)" />
+        </g>
+
+        <path d="M -520 845 Q 215 772 950 845 L 950 875 L -520 875 Z" fill="url(#bottomRidgeGrad)" />
+
+        <g id="fg-bush-left" class="grass-tuft">
+          <path d="M 42 835 C 22 828 2 818 6 813 C 11 808 32 820 44 832 Z" fill="#32dce1" />
+          <path d="M 43 834 C 24 818 4 798 11 791 C 18 784 36 806 46 831 Z" fill="#0fb8be" />
+          <path d="M 46 833 C 33 803 24 770 36 766 C 48 762 55 796 50 831 Z" fill="#07aab0" />
+          <path d="M 50 833 C 54 805 68 782 78 786 C 88 790 74 815 54 834 Z" fill="#13c1c7" />
+          <path d="M 52 835 C 68 820 88 806 94 812 C 99 817 77 829 55 837 Z" fill="#46e3e8" />
+        </g>
+
+        <g id="fg-bush-right" class="grass-tuft">
+          <path d="M 382 835 C 362 828 338 818 334 812 C 330 806 355 818 380 833 Z" fill="#46e3e8" />
+          <path d="M 383 834 C 364 815 344 794 352 787 C 360 780 378 803 386 831 Z" fill="#13c1c7" />
+          <path d="M 386 833 C 382 800 386 766 398 767 C 410 768 404 803 390 832 Z" fill="#07aab0" />
+          <path d="M 389 834 C 398 808 414 788 422 794 C 430 800 412 820 392 835 Z" fill="#0fb8be" />
+          <path d="M 391 836 C 406 826 424 818 426 824 C 428 830 407 836 392 838 Z" fill="#32dce1" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- MAIN FOREGROUND INTERACTIVE UI OVERLAY -->
+  <main class="relative z-10 w-full max-w-[440px] h-[100dvh] flex flex-col items-center justify-end px-3 sm:px-4 pb-6 sm:pb-10">
+
+    <!-- Lower-half UI wrapper positioned cleanly on the Earth hill below the bird -->
+    <div class="relative w-full h-[46dvh] min-h-[275px] max-h-[370px] flex flex-col items-center justify-start pt-1">
+
+      <!-- STAGE 3: SEQUENTIAL ONE-BY-ONE HEARTFELT LINES (DISAPPEARS BEFORE MAIN APOLOGY) -->
+      <div id="sequential-intro-container" class="w-full flex flex-col items-center justify-center text-center px-2 space-y-1.5 pt-2">
+        <p id="seq-line-1" class="seq-line font-cartoon text-[20px] sm:text-[24px] font-bold text-[#0e2429] leading-tight tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]">
+          I didn't mean it
+        </p>
+        <p id="seq-line-2" class="seq-line font-cartoon text-[20px] sm:text-[24px] font-bold text-[#0e2429] leading-tight tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]">
+          I am not good at words
+        </p>
+        <p id="seq-line-3" class="seq-line font-cartoon text-[19px] sm:text-[23px] font-bold text-[#0e2429] leading-tight tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.5)] max-w-[350px]">
+          just look at chat you will understand what I mean
+        </p>
+      </div>
+
+      <!-- STAGE 4: MAIN APOLOGY TYPOGRAPHY & INTERACTIVE BUTTONS -->
+      <div id="main-apology-box" class="msg-card msg-hidden absolute inset-x-0 top-0 w-full flex flex-col items-center text-center">
+
+        <!-- "I'm really very sorry!" Header with Yellow Accent Rays on the Left -->
+        <div class="relative inline-flex flex-col items-center leading-none select-none">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9 absolute -left-8 sm:-left-9 bottom-1 pointer-events-none sparkle-pulse" viewBox="0 0 50 50">
+            <polygon points="16,10 34,26 29,31 10,16" fill="#ffd426" stroke="#ffd426" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="4,28 28,35 26,41 2,35" fill="#ffd426" stroke="#ffd426" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+
+          <span class="font-cartoon text-[19px] sm:text-[24px] font-bold text-[#0e2429] tracking-tight -mb-0.5">
+            I’m really very
+          </span>
+          <h1 class="font-cartoon text-[34px] sm:text-[46px] font-bold text-[#0e2429] tracking-tight leading-[0.95]">
+            sorry!
+          </h1>
+        </div>
+
+        <!-- Apology Subtext -->
+        <p id="apology-subtext" class="font-rounded text-[13px] sm:text-[15px] font-bold text-[#0e2429] leading-snug mt-0.5 px-2 max-w-[340px]">
+          Something went wrong...
+        </p>
+
+        <!-- Thin Dark Divider Line -->
+        <div class="flex items-center justify-center my-1 w-32 sm:w-40">
+          <span class="h-[2px] flex-1 bg-[#0e2429] rounded-full"></span>
+        </div>
+
+        <!-- Cream Pill Banner ("Do you forgive me?") - Permanently Visible -->
+        <div id="forgive-banner-row" class="relative flex items-center justify-center w-full max-w-[365px] my-0.5">
+          <svg class="w-5 h-6 sm:w-6 sm:h-7 mr-1 shrink-0 sparkle-pulse" viewBox="0 0 36 40">
+            <rect x="10" y="5" width="18" height="5.5" rx="2.75" fill="#ffd426" transform="rotate(34 19 8)" />
+            <rect x="4" y="17" width="20" height="5.5" rx="2.75" fill="#ffd426" />
+            <rect x="10" y="29" width="18" height="5.5" rx="2.75" fill="#ffd426" transform="rotate(-34 19 32)" />
+          </svg>
+
+          <div class="forgive-pill px-4 sm:px-5 py-1 sm:py-1.5 rounded-full">
+            <span class="font-cartoon text-[17px] sm:text-[21px] font-bold text-[#0e2429] tracking-tight whitespace-nowrap">
+              Do you forgive me?
+            </span>
+          </div>
+
+          <svg class="w-5 h-6 sm:w-6 sm:h-7 ml-1 shrink-0 sparkle-pulse" style="animation-delay: 0.4s;" viewBox="0 0 36 40">
+            <rect x="8" y="5" width="18" height="5.5" rx="2.75" fill="#ffd426" transform="rotate(-34 17 8)" />
+            <rect x="12" y="17" width="20" height="5.5" rx="2.75" fill="#ffd426" />
+            <rect x="8" y="29" width="18" height="5.5" rx="2.75" fill="#ffd426" transform="rotate(34 17 32)" />
+          </svg>
+        </div>
+
+        <!-- Yes / No Buttons Row -->
+        <div id="buttons-row" class="relative flex items-center justify-center gap-3.5 sm:gap-4 mt-2.5 sm:mt-3 w-full">
+          <button id="btn-yes" type="button"
+            class="btn-yes font-cartoon text-[19px] sm:text-[22px] font-bold px-6 sm:px-7 py-2 sm:py-2.5 rounded-full cursor-pointer">
+            Yes
+          </button>
+
+          <button id="btn-no" type="button"
+            class="btn-no font-cartoon text-[19px] sm:text-[22px] font-bold px-6 sm:px-7 py-2 sm:py-2.5 rounded-full cursor-pointer">
+            No
+          </button>
+        </div>
+
+        <!-- Celebration State (Shown when "Yes" is clicked) -->
+        <div id="celebration-box" class="hidden flex-col items-center mt-2">
+          <div class="bg-[#fff3e0] border-[3px] border-white shadow-md px-5 py-2 rounded-full">
+            <span class="font-cartoon text-[18px] sm:text-[21px] font-bold text-[#0e2429]">
+              Yay! Thank you for forgiving me!
+            </span>
+          </div>
+          <button id="btn-celebrate-replay" type="button"
+            class="mt-2 font-rounded text-[13px] font-extrabold text-[#0e2429]/80 hover:text-[#0e2429] underline cursor-pointer">
+            Watch again
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const WEB3FORMS_ACCESS_KEY = '257df7fd-dc99-4d1e-8e32-f3d92d6a8935';
+
+      function submitResponseToWeb3Forms(choice, attempts) {
+        try {
+          const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'Ostrich Apology Response: ' + choice,
+            from_name: 'Ostrich Apology Page',
+            response: choice,
+            no_button_taps: String(attempts),
+            timestamp: new Date().toISOString()
+          };
+
+          fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {});
+        } catch (err) {
+          // Ignore network errors silently
+        }
+      }
+
+      // --- DOM Elements ---
+      const scenerySvg = document.getElementById('scenery-svg');
+      const mainEarthGroup = document.getElementById('main-earth-group');
+      const backEarthGroup = document.getElementById('back-earth-group');
+      const foregroundGroup = document.getElementById('foreground-group');
+      const cloudTopRight = document.getElementById('cloud-top-right');
+      const cloudWideLeft = document.getElementById('cloud-wide-left');
+      const cloudWideRight = document.getElementById('cloud-wide-right');
+      const cloudMidLeft = document.getElementById('cloud-mid-left');
+      const cloudMidRight = document.getElementById('cloud-mid-right');
+
+      const hillGrassLeft = document.getElementById('hill-grass-left');
+      const hillGrassRight = document.getElementById('hill-grass-right');
+      const hillGrassFarLeft = document.getElementById('hill-grass-far-left');
+      const hillGrassFarRight = document.getElementById('hill-grass-far-right');
+      const fgBushLeft = document.getElementById('fg-bush-left');
+      const fgBushRight = document.getElementById('fg-bush-right');
+
+      const ostrichWhole = document.getElementById('ostrich-whole');
+      const ostrichTorsoGroup = document.getElementById('ostrich-torso-group');
+      const neckWalkingGroup = document.getElementById('neck-walking-group');
+      const neckHidingGroup = document.getElementById('neck-hiding-group');
+      const neckHappyGroup = document.getElementById('neck-happy-group');
+      const signFaceSad = document.getElementById('sign-face-sad');
+      const signFaceHappy = document.getElementById('sign-face-happy');
+      const sweatDrops = document.getElementById('sweat-drops');
+
+      const seqIntroContainer = document.getElementById('sequential-intro-container');
+      const seqLine1 = document.getElementById('seq-line-1');
+      const seqLine2 = document.getElementById('seq-line-2');
+      const seqLine3 = document.getElementById('seq-line-3');
+
+      const mainApologyBox = document.getElementById('main-apology-box');
+      const apologySubtext = document.getElementById('apology-subtext');
+      const forgiveBannerRow = document.getElementById('forgive-banner-row');
+      const buttonsRow = document.getElementById('buttons-row');
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const celebrationBox = document.getElementById('celebration-box');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnCelebrateReplay = document.getElementById('btn-celebrate-replay');
+      const btnMute = document.getElementById('btn-mute');
+      const iconSoundOn = document.getElementById('icon-sound-on');
+      const iconSoundOff = document.getElementById('icon-sound-off');
+
+      // --- State ---
+      let isMuted = false;
+      let noClickCount = 0;
+      let isForgiven = false;
+      let timelineTimers = [];
+      let walkRafId = null;
+      let audioCtx = null;
+      let bgMusicTimer = null;
+      let bgMusicStep = 0;
+
+      let noOffsetX = 0;
+      let noOffsetY = 0;
+
+      const noButtonPhrases = [
+        'No',
+        'Are you sure?',
+        'Really no?',
+        'Please?',
+        'Think again!',
+        'So sorry...',
+        'Dont say no!',
+        'Last chance?'
+      ];
+
+      const pleadingSubtexts = [
+        'Something went wrong...',
+        'Ouch! That shook my feathers!',
+        'Please forgive me? Look how sorry I am...',
+        'My feathers are falling off! Please?',
+        'I promise to make it up to you!',
+        'I am running out of feathers here!'
+      ];
+
+      // --- Web Audio API Sound Effects & Sad Background Music ---
+      function ensureAudio() {
+        if (isMuted) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      // Gentle melancholic background music loop (Am -> F -> C -> E)
+      function startSadBackgroundMusic() {
+        if (bgMusicTimer || isMuted || isForgiven) return;
+        const progression = [
+          [220.00, 261.63, 329.63, 440.00], // Am
+          [174.61, 220.00, 261.63, 349.23], // F
+          [130.81, 196.00, 261.63, 329.63], // C
+          [164.81, 207.65, 246.94, 329.63]  // E
+        ];
+
+        function playMusicNote() {
+          if (isMuted || isForgiven) return;
+          const ctx = ensureAudio();
+          if (!ctx || ctx.state !== 'running') return;
+
+          const chord = progression[Math.floor(bgMusicStep / 4) % progression.length];
+          const freq = chord[bgMusicStep % 4];
+          bgMusicStep++;
+
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.4);
+        }
+
+        playMusicNote();
+        bgMusicTimer = setInterval(playMusicNote, 520);
+      }
+
+      function stopSadBackgroundMusic() {
+        if (bgMusicTimer) {
+          clearInterval(bgMusicTimer);
+          bgMusicTimer = null;
+        }
+      }
+
+      function unlockAudioOnGesture() {
+        const ctx = ensureAudio();
+        if (ctx && ctx.state === 'running' && !isForgiven && !isMuted) {
+          startSadBackgroundMusic();
+        }
+      }
+      window.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+      window.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+      window.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
+
+      function playFootstepSound(isLeftFoot) {
+        const ctx = ensureAudio();
+        if (!ctx || ctx.state !== 'running') return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = isLeftFoot ? 135 : 152;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      function playBurrowSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.24);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.27);
+      }
+
+      function playFeatherShatterSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(165, now + 0.18);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.21);
+
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.Q.setValueAtTime(1.5, now);
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.22, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now);
+      }
+
+      function playForgiveChime() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach(function (freq, idx) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const start = now + idx * 0.09;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.16, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
+        });
+      }
+
+      // --- Canvas Particle System (Feathers, Dust, Confetti) ---
+      const canvas = document.getElementById('fx-canvas');
+      const ctx2d = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function getOstrichScreenCenter() {
+        const rect = ostrichTorsoGroup.getBoundingClientRect();
+        if (rect && rect.width > 0) {
+          return {
+            x: rect.left + rect.width * 0.5,
+            y: rect.top + rect.height * 0.48
+          };
+        }
+        return { x: window.innerWidth * 0.52, y: window.innerHeight * 0.34 };
+      }
+
+      function spawnFeatherBurst(count) {
+        const origin = getOstrichScreenCenter();
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.2 + Math.random() * 7.8;
+          const isWhite = Math.random() > 0.35;
+          particles.push({
+            type: 'feather',
+            x: origin.x + (Math.random() - 0.5) * 44,
+            y: origin.y + (Math.random() - 0.5) * 34,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.2,
+            gravity: 0.14 + Math.random() * 0.08,
+            drag: 0.965,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            flutterPhase: Math.random() * Math.PI * 2,
+            size: 13 + Math.random() * 9,
+            fill: isWhite ? '#ffffff' : '#122227',
+            stroke: '#0c262b',
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.006
+          });
+        }
+      }
+
+      function spawnGroundDust() {
+        const rect = neckHidingGroup.getBoundingClientRect();
+        const x = rect && rect.width > 0 ? rect.left + rect.width * 0.45 : window.innerWidth * 0.44;
+        const y = rect && rect.height > 0 ? rect.bottom : window.innerHeight * 0.44;
+
+        for (let i = 0; i < 12; i++) {
+          const dir = i % 2 === 0 ? -1 : 1;
+          particles.push({
+            type: 'dust',
+            x: x + dir * (6 + Math.random() * 14),
+            y: y - 4,
+            vx: dir * (1.2 + Math.random() * 2.5),
+            vy: -0.6 - Math.random() * 1.5,
+            radius: 4 + Math.random() * 6,
+            alpha: 0.78,
+            decay: 0.022
+          });
+        }
+      }
+
+      function spawnCelebrationBurst() {
+        const origin = getOstrichScreenCenter();
+        const colors = ['#ffd426', '#ffffff', '#066366', '#ff8fa3', '#6ef4f7'];
+        for (let i = 0; i < 42; i++) {
+          const angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
+          const speed = 4 + Math.random() * 8.5;
+          particles.push({
+            type: 'confetti',
+            x: origin.x + (Math.random() - 0.5) * 60,
+            y: origin.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            gravity: 0.16,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.25,
+            size: 7 + Math.random() * 6,
+            color: colors[i % colors.length],
+            alpha: 1,
+            decay: 0.009
+          });
+        }
+      }
+
+      function drawFeather(p) {
+        ctx2d.save();
+        ctx2d.translate(p.x, p.y);
+        ctx2d.rotate(p.rotation);
+        ctx2d.globalAlpha = Math.max(0, p.alpha);
+
+        const w = p.size;
+        const h = p.size * 0.44;
+
+        ctx2d.beginPath();
+        ctx2d.moveTo(-w * 0.5, 0);
+        ctx2d.quadraticCurveTo(0, -h, w * 0.5, 0);
+        ctx2d.quadraticCurveTo(0, h, -w * 0.5, 0);
+        ctx2d.fillStyle = p.fill;
+        ctx2d.fill();
+        ctx2d.lineWidth = 1.6;
+        ctx2d.strokeStyle = p.stroke;
+        ctx2d.stroke();
+
+        ctx2d.beginPath();
+        ctx2d.moveTo(-w * 0.62, 0);
+        ctx2d.lineTo(w * 0.42, 0);
+        ctx2d.lineWidth = 1.2;
+        ctx2d.strokeStyle = p.fill === '#ffffff' ? '#92d5d8' : '#3a555c';
+        ctx2d.stroke();
+
+        ctx2d.restore();
+      }
+
+      function renderParticles() {
+        ctx2d.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+
+          if (p.type === 'feather') {
+            p.flutterPhase += 0.14;
+            p.vx = p.vx * p.drag + Math.sin(p.flutterPhase) * 0.18;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.vRot + Math.cos(p.flutterPhase) * 0.04;
+            p.alpha -= p.decay;
+            drawFeather(p);
+          } else if (p.type === 'dust') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.radius += 0.18;
+            p.alpha -= p.decay;
+            ctx2d.save();
+            ctx2d.globalAlpha = Math.max(0, p.alpha);
+            ctx2d.fillStyle = '#d4ffff';
+            ctx2d.beginPath();
+            ctx2d.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx2d.fill();
+            ctx2d.restore();
+          } else if (p.type === 'confetti') {
+            p.vy += p.gravity;
+            p.vx *= 0.985;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.vRot;
+            p.alpha -= p.decay;
+
+            ctx2d.save();
+            ctx2d.translate(p.x, p.y);
+            ctx2d.rotate(p.rotation);
+            ctx2d.globalAlpha = Math.max(0, p.alpha);
+            ctx2d.fillStyle = p.color;
+            ctx2d.fillRect(-p.size * 0.5, -p.size * 0.32, p.size, p.size * 0.64);
+            ctx2d.restore();
+          }
+
+          if (p.alpha <= 0 || p.y > window.innerHeight + 50) {
+            particles.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(renderParticles);
+      }
+
+      // --- Timeline & Entrance Sequence ---
+      function clearAllTimers() {
+        timelineTimers.forEach(function (id) {
+          clearTimeout(id);
+        });
+        timelineTimers = [];
+        if (walkRafId) {
+          cancelAnimationFrame(walkRafId);
+          walkRafId = null;
+        }
+      }
+
+      function schedule(fn, delay) {
+        const id = setTimeout(fn, delay);
+        timelineTimers.push(id);
+        return id;
+      }
+
+      function resetNoButtonPosition() {
+        noOffsetX = 0;
+        noOffsetY = 0;
+        btnNo.style.transform = 'translate3d(0px, 0px, 0px)';
+        btnNo.textContent = 'No';
+        btnYes.style.setProperty('--yes-scale', '1');
+      }
+
+      function startSequence() {
+        clearAllTimers();
+        isForgiven = false;
+        noClickCount = 0;
+        bgMusicStep = 0;
+
+        if (!isMuted) {
+          ensureAudio();
+          startSadBackgroundMusic();
+        }
+
+        // Reset Scenery
+        mainEarthGroup.classList.remove('visible');
+        backEarthGroup.classList.remove('visible');
+        foregroundGroup.classList.remove('visible');
+        cloudTopRight.classList.remove('visible');
+        cloudWideLeft.classList.remove('visible');
+        cloudWideRight.classList.remove('visible');
+        cloudMidLeft.classList.remove('visible');
+        cloudMidRight.classList.remove('visible');
+        hillGrassLeft.classList.remove('visible');
+        hillGrassRight.classList.remove('visible');
+        hillGrassFarLeft.classList.remove('visible');
+        hillGrassFarRight.classList.remove('visible');
+        fgBushLeft.classList.remove('visible');
+        fgBushRight.classList.remove('visible');
+
+        // Reset Ostrich
+        scenerySvg.classList.remove('ostrich-walking', 'ostrich-hiding', 'bird-happy');
+        ostrichWhole.classList.remove('bird-shivering');
+        ostrichTorsoGroup.classList.remove('bird-shivering');
+        ostrichWhole.style.opacity = '0';
+        ostrichWhole.setAttribute('transform', 'translate(220, 32)');
+        neckWalkingGroup.style.display = 'inline';
+        neckHidingGroup.style.opacity = '0';
+        neckHappyGroup.style.opacity = '0';
+        signFaceSad.style.opacity = '1';
+        signFaceHappy.style.opacity = '0';
+        sweatDrops.style.opacity = '0';
+
+        // Reset Sequential Lines & Main Apology UI
+        seqIntroContainer.style.display = 'flex';
+        [seqLine1, seqLine2, seqLine3].forEach(function (el) {
+          el.classList.remove('visible', 'fade-out');
+        });
+
+        mainApologyBox.classList.remove('msg-visible');
+        mainApologyBox.classList.add('msg-hidden');
+
+        apologySubtext.textContent = pleadingSubtexts[0];
+        forgiveBannerRow.classList.remove('hidden');
+        buttonsRow.classList.remove('hidden');
+        celebrationBox.classList.add('hidden');
+        celebrationBox.classList.remove('flex');
+        resetNoButtonPosition();
+
+        // STAGE 1: Earth & Clouds Appear First
+        schedule(function () {
+          backEarthGroup.classList.add('visible');
+          mainEarthGroup.classList.add('visible');
+          foregroundGroup.classList.add('visible');
+          cloudTopRight.classList.add('visible');
+          cloudWideLeft.classList.add('visible');
+          cloudWideRight.classList.add('visible');
+          cloudMidLeft.classList.add('visible');
+          cloudMidRight.classList.add('visible');
+        }, 120);
+
+        schedule(function () {
+          hillGrassLeft.classList.add('visible');
+          hillGrassRight.classList.add('visible');
+          hillGrassFarLeft.classList.add('visible');
+          hillGrassFarRight.classList.add('visible');
+          fgBushLeft.classList.add('visible');
+          fgBushRight.classList.add('visible');
+        }, 420);
+
+        // STAGE 2: Bird Walks In Slowly (6 Steps) Along Hill Slope & Hides Head in Ground
+        schedule(function () {
+          ostrichWhole.style.opacity = '1';
+          scenerySvg.classList.add('ostrich-walking');
+
+          const totalSteps = 6;
+          const stepInterval = 600;
+          const walkDuration = totalSteps * stepInterval;
+
+          for (let idx = 0; idx < totalSteps; idx++) {
+            schedule(function () {
+              playFootstepSound(idx % 2 === 0);
+            }, idx * stepInterval);
+          }
+
+          const startX = 220;
+          const endX = 0;
+          const startTime = performance.now();
+
+          function stepWalk(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / walkDuration);
+            const eased = 1 - Math.pow(1 - progress, 1.35);
+            const currentX = startX + (endX - startX) * eased;
+            const groundCurveY = Math.pow(currentX / 220, 2) * 32;
+            ostrichWhole.setAttribute('transform', 'translate(' + currentX.toFixed(1) + ', ' + groundCurveY.toFixed(1) + ')');
+
+            if (progress < 1) {
+              walkRafId = requestAnimationFrame(stepWalk);
+            } else {
+              ostrichWhole.setAttribute('transform', 'translate(0, 0)');
+              scenerySvg.classList.remove('ostrich-walking');
+              neckWalkingGroup.style.display = 'none';
+              neckHidingGroup.style.opacity = '1';
+              scenerySvg.classList.add('ostrich-hiding');
+              spawnGroundDust();
+              playBurrowSound();
+            }
+          }
+
+          walkRafId = requestAnimationFrame(stepWalk);
+        }, 1050);
+
+        // STAGE 3: Three Lines Appear One By One
+        schedule(function () {
+          seqLine1.classList.add('visible');
+        }, 4950);
+
+        schedule(function () {
+          seqLine2.classList.add('visible');
+        }, 5900);
+
+        schedule(function () {
+          seqLine3.classList.add('visible');
+        }, 6850);
+
+        // Fade out the intro lines before revealing the main apology
+        schedule(function () {
+          [seqLine1, seqLine2, seqLine3].forEach(function (el) {
+            el.classList.add('fade-out');
+          });
+        }, 8700);
+
+        // STAGE 4: Main Apology ("I'm really very sorry!" & "Do you forgive me?") Appears
+        schedule(function () {
+          seqIntroContainer.style.display = 'none';
+          mainApologyBox.classList.remove('msg-hidden');
+          mainApologyBox.classList.add('msg-visible');
+        }, 9200);
+      }
+
+      // --- Displace "No" Button Safely Below "Do you forgive me?" Without Overlapping "Yes" ---
+      function displaceNoButton() {
+        const margin = 12;
+        const btnRect = btnNo.getBoundingClientRect();
+        const yesRect = btnYes.getBoundingClientRect();
+        const bannerRect = forgiveBannerRow.getBoundingClientRect();
+        const rowRect = buttonsRow.getBoundingClientRect();
+
+        const naturalLeft = btnRect.left - noOffsetX;
+        const naturalTop = btnRect.top - noOffsetY;
+
+        const minLeft = margin;
+        const maxLeft = Math.max(margin, window.innerWidth - btnRect.width - margin);
+        const minTop = Math.max(bannerRect.bottom + 10, rowRect.top);
+        const maxTop = Math.max(minTop, window.innerHeight - btnRect.height - margin);
+
+        let chosenLeft = naturalLeft;
+        let chosenTop = naturalTop;
+        let foundSafeSpot = false;
+
+        function isSafeSpot(candLeft, candTop) {
+          const candRight = candLeft + btnRect.width;
+          const candBottom = candTop + btnRect.height;
+
+          const padYes = 14;
+          const overlapsYes = !(
+            candRight + padYes < yesRect.left ||
+            candLeft - padYes > yesRect.right ||
+            candBottom + padYes < yesRect.top ||
+            candTop - padYes > yesRect.bottom
+          );
+          if (overlapsYes) return false;
+
+          const overlapsBanner = candTop < bannerRect.bottom + 8;
+          if (overlapsBanner) return false;
+
+          const distMoved = Math.hypot(candLeft - btnRect.left, candTop - btnRect.top);
+          return distMoved >= 36;
+        }
+
+        for (let attempt = 0; attempt < 45; attempt++) {
+          const candLeft = minLeft + Math.random() * Math.max(0, maxLeft - minLeft);
+          const candTop = minTop + Math.random() * Math.max(0, maxTop - minTop);
+
+          if (isSafeSpot(candLeft, candTop)) {
+            chosenLeft = candLeft;
+            chosenTop = candTop;
+            foundSafeSpot = true;
+            break;
+          }
+        }
+
+        if (!foundSafeSpot) {
+          const candidates = [
+            { l: minLeft, t: minTop },
+            { l: maxLeft, t: minTop },
+            { l: minLeft, t: maxTop },
+            { l: maxLeft, t: maxTop }
+          ];
+          for (let i = 0; i < candidates.length; i++) {
+            const c = candidates[i];
+            if (isSafeSpot(c.l, c.t)) {
+              chosenLeft = c.l;
+              chosenTop = c.t;
+              foundSafeSpot = true;
+              break;
+            }
+          }
+        }
+
+        if (!foundSafeSpot) {
+          const spaceLeftOfYes = yesRect.left - minLeft;
+          const spaceRightOfYes = maxLeft - yesRect.right;
+          if (spaceLeftOfYes >= spaceRightOfYes) {
+            chosenLeft = minLeft;
+          } else {
+            chosenLeft = maxLeft;
+          }
+          chosenTop = maxTop;
+        }
+
+        noOffsetX = chosenLeft - naturalLeft;
+        noOffsetY = chosenTop - naturalTop;
+
+        btnNo.style.transform = 'translate3d(' + noOffsetX.toFixed(1) + 'px, ' + noOffsetY.toFixed(1) + 'px, 0px)';
+      }
+
+      // --- Interactive Handlers ---
+      function handleNoInteraction(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (isForgiven) return;
+
+        noClickCount++;
+        submitResponseToWeb3Forms('No', noClickCount);
+
+        // Make the whole ostrich shiver clearly on every "No" tap
+        ostrichWhole.classList.remove('bird-shivering');
+        void ostrichWhole.getBoundingClientRect();
+        ostrichWhole.classList.add('bird-shivering');
+
+        // Grow the "Yes" button progressively each time "No" is tapped
+        const newYesScale = Math.min(2.15, 1 + noClickCount * 0.14);
+        btnYes.style.setProperty('--yes-scale', newYesScale.toFixed(2));
+
+        if (noClickCount >= 2) {
+          sweatDrops.style.opacity = '1';
+        }
+
+        const featherCount = Math.min(26, 11 + noClickCount * 2);
+        spawnFeatherBurst(featherCount);
+        playFeatherShatterSound();
+
+        const subIdx = Math.min(noClickCount, pleadingSubtexts.length - 1);
+        apologySubtext.textContent = pleadingSubtexts[subIdx];
+
+        const phraseIdx = Math.min(noClickCount, noButtonPhrases.length - 1);
+        btnNo.textContent = noButtonPhrases[phraseIdx];
+
+        requestAnimationFrame(function () {
+          displaceNoButton();
+        });
+      }
+
+      function handleYesInteraction() {
+        if (isForgiven) return;
+        isForgiven = true;
+        stopSadBackgroundMusic();
+
+        submitResponseToWeb3Forms('Yes', noClickCount);
+
+        scenerySvg.classList.remove('ostrich-hiding', 'ostrich-walking');
+        ostrichWhole.classList.remove('bird-shivering');
+        ostrichTorsoGroup.classList.remove('bird-shivering');
+        scenerySvg.classList.add('bird-happy');
+
+        neckWalkingGroup.style.display = 'none';
+        neckHidingGroup.style.opacity = '0';
+        neckHappyGroup.style.opacity = '1';
+        sweatDrops.style.opacity = '0';
+
+        signFaceSad.style.opacity = '0';
+        signFaceHappy.style.opacity = '1';
+
+        apologySubtext.textContent = 'You made me the happiest bird in the world!';
+        buttonsRow.classList.add('hidden');
+        celebrationBox.classList.remove('hidden');
+        celebrationBox.classList.add('flex');
+
+        spawnCelebrationBurst();
+        playForgiveChime();
+      }
+
+      btnNo.addEventListener('pointerdown', handleNoInteraction);
+      btnNo.addEventListener('click', function (e) {
+        e.preventDefault();
+      });
+
+      btnYes.addEventListener('click', handleYesInteraction);
+
+      btnMute.addEventListener('click', function () {
+        isMuted = !isMuted;
+        iconSoundOn.classList.toggle('hidden', isMuted);
+        iconSoundOff.classList.toggle('hidden', !isMuted);
+        if (isMuted) {
+          stopSadBackgroundMusic();
+        } else if (!isForgiven) {
+          ensureAudio();
+          startSadBackgroundMusic();
+        }
+      });
+
+      function handleReplay() {
+        particles = [];
+        startSequence();
+      }
+
+      btnReplay.addEventListener('click', handleReplay);
+      btnCelebrateReplay.addEventListener('click', handleReplay);
+
+      window.addEventListener('resize', function () {
+        if (noClickCount > 0 && !isForgiven) {
+          displaceNoButton();
+        }
+      });
+
+      // Start particle loop and entrance sequence immediately when ready
+      function initApp() {
+        renderParticles();
+        startSequence();
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initApp();
+      } else {
+        window.addEventListener('DOMContentLoaded', initApp);
+      }
+    })();
+  </script>
+</body>
+</html>
